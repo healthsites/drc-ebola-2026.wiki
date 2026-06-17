@@ -11,6 +11,7 @@ _June 2026 — validation methods expanded (imagery, OSM conflation, extrinsic c
 > - **healthsites.io API:** https://github.com/healthsites/healthsites/wiki/API
 > - https://healthsites.io/map?country=Democratic%20Republic%20of%20the%20Congo
 > - https://data.humdata.org/organization/healthsites
+> - Get in contact if you have health facility data that you'd like to share - https://healthsites.io/contact
 
 ---
 
