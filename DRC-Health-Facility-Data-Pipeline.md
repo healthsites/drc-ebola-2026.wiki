@@ -166,7 +166,7 @@ _Missing Maps — confirmed lead._
 - [ ] **US4.2 — Durable baseline.** As the DRC facility baseline owner (MoH / INSP), I want the community to maintain facilities after the response, so that the next emergency starts from a higher baseline.
   - **AC:** handover to OSM community documented; INSP focal point named for status updates; quarterly DHIS2 validation scheduled.
 
-### Epic 5 — API delivery & dashboard integration
+### Epic 5 — API delivery & dashboard integration - https://github.com/healthsites/healthsites/wiki/API
 
 - [ ] **US5.1 — Real-time capacity layer.** As the INRB/UMIE dashboard team, I want new and updated facilities available via the healthsites.io API within 48 hours and via change feeds, so that the SEIR model reflects current capacity.
   - **AC:** facilities queryable via API; change feed emitted to INRB/UMIE; dashboard ingests on next build; facility-density layer and SEIR run updated.
