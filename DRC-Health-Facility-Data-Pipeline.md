@@ -33,6 +33,7 @@ _June 2026 — validation methods expanded (imagery, OSM conflation, extrinsic c
 **The gap.** During the DRC Ebola Bundibugyo 2026 (**BDBV2026**) response, WHO and Health Cluster partners are identifying facilities — activated treatment centres, reactivated health posts, previously unregistered private facilities — that are not yet in OpenStreetMap. Because they are not in OSM, the healthsites.io API cannot serve them, so the BDBV2026 dashboard's facility-density layer (which feeds the SEIR model across **519 health zones**) understates real healthcare capacity in exactly the zones that matter.
 
 https://inrb-umie.github.io/BDBV2026-Epidemic_Dashboard/
+
 https://github.com/INRB-UMIE/BDBV2026-Data/
 
 **What is proposed.** A managed pipeline that takes facility data from outbreak stakeholders (WHO, INSP, Health Cluster partners), publishes it to OpenStreetMap under ODbL, and makes it immediately available via the healthsites.io API for the dashboard to consume on its next build.
