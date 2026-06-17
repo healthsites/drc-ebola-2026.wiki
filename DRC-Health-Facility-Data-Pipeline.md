@@ -9,7 +9,8 @@ _June 2026 — validation methods expanded (imagery, OSM conflation, extrinsic c
 > - **Project board:** https://github.com/orgs/healthsites/projects/7/views/1
 > - **Issues (epics & user stories):** https://github.com/healthsites/drc-ebola-2026/issues
 > - **healthsites.io API:** https://github.com/healthsites/healthsites/wiki/API
-> - **https://healthsites.io/map?country=Democratic%20Republic%20of%20the%20Congo
+> - https://healthsites.io/map?country=Democratic%20Republic%20of%20the%20Congo
+> - https://data.humdata.org/organization/healthsites
 
 ---
 
