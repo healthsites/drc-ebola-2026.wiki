@@ -209,6 +209,6 @@ Five epics, nine stories, ordered by delivery priority. Format: *As a [role], I 
 ---
 
 ## Appendix A — Pipeline process diagram
-<img width="2158" height="3540" alt="healthsites-osm-data-import-pipeline" src="https://github.com/user-attachments/assets/db785c4d-f5e7-43ff-a1e1-ab3681c96693" />
+<img alt="healthsites-osm-data-import-pipeline" src="https://github.com/user-attachments/assets/db785c4d-f5e7-43ff-a1e1-ab3681c96693" />
 
 ![alt](url)
