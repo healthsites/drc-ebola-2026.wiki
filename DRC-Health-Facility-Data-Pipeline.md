@@ -1,11 +1,4 @@
-# DRC Health Facility Data Pipeline — updated wiki copy
-
-Changes from the current live page:
-- Removed the "48 hours from submission to API availability" target turnaround claim, and the "48-hour, five-phase workflow" heading and hour windows (h0–4, h2–8, etc.) — these weren't sourced from anywhere and don't reflect an actual commitment.
-- Added a new "Import Review (one-time)" subsection describing the mandatory 14-day OSM community consultation from the [OSM Import Guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines), which the page didn't previously mention.
-- Updated US5.1's acceptance criteria to drop the 48-hour figure.
-- Updated the Appendix A diagram's API node label.
-- Added a dated changelog line under the title, consistent with the page's existing convention.
+# DRC Health Facility Data Pipeline 
 
 ---
 
