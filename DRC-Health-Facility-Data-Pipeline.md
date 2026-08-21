@@ -209,34 +209,6 @@ Five epics, nine stories, ordered by delivery priority. Format: *As a [role], I 
 ---
 
 ## Appendix A — Pipeline process diagram
+<img width="2158" height="3540" alt="healthsites-osm-data-import-pipeline" src="https://github.com/user-attachments/assets/db785c4d-f5e7-43ff-a1e1-ab3681c96693" />
 
-```
-flowchart TD
-    DS["Data sources<br/>WHO · INSP · INRB/UMIE · Health Cluster<br/><i>responder & field-collected facilities</i>"]
-
-    subgraph REVIEW["One-time: OSM Import Review"]
-        IR["Import Review post<br/>OSM Community Forum<br/>14-day consultation window"]
-    end
-
-    subgraph PIPE["healthsites.io import pipeline (per batch)"]
-        P1["1 · Intake & clean<br/>any format (CSV / Excel / GeoJSON)<br/>deduplicate · classify: new / updates / conflicts"]
-        GATE{"2 · Authorise (ODbL)<br/>open-data authority confirmed?"}
-        HOLD["Hold — resolve licence with source"]
-        P3["3 · Validate & conflate<br/>community review (OSM / Missing Maps)<br/>satellite imagery · existing OSM data<br/>extrinsic datasets · field ground-truthing"]
-        CONF["Conflict resolution<br/>expert review"]
-        P4["4 · Publish to OpenStreetMap<br/>one attributed changeset per health zone"]
-    end
-
-    API["healthsites.io API<br/>live after validation & publication"]
-    DASH["BDBV2026 dashboard<br/>SEIR model · 519 health zones"]
-    GRID3["GRID3 COD Health Facilities<br/>MoH master list"]
-    RECON["Cross-validate & reconcile layers"]
-
-    DS --> IR --> P1 --> GATE
-    GATE -- "no" --> HOLD
-    GATE -- "yes" --> P3
-    P3 -- "conflicts" --> CONF --> P3
-    P3 --> P4 --> API --> DASH
-    GRID3 --> RECON
-    P4 --> RECON
-```
+![alt](url)
