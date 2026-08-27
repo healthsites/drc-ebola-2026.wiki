@@ -169,5 +169,5 @@ New and updated facilities available via the healthsites.io API within 48 hours 
 ---
 
 ## Appendix A: Pipeline process diagram
-<img width="1374" height="3088" alt="healthsites-OSM-data-import" src="https://github.com/user-attachments/assets/d25ec359-927d-4f3a-a069-af3998b9ab2f" />
+<img alt="healthsites-OSM-data-import" src="https://github.com/user-attachments/assets/d25ec359-927d-4f3a-a069-af3998b9ab2f" />
 
