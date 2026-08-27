@@ -169,26 +169,5 @@ New and updated facilities available via the healthsites.io API within 48 hours 
 ---
 
 ## Appendix A: Pipeline process diagram
+<img width="1374" height="3088" alt="healthsites-OSM-data-import" src="https://github.com/user-attachments/assets/d25ec359-927d-4f3a-a069-af3998b9ab2f" />
 
-```
-flowchart TD
-    DS["Data sources<br/>WHO · INSP · INRB/UMIE · Health Cluster<br/><i>responder & field-collected facilities</i>"]
-
-    subgraph PIPE["healthsites.io import pipeline"]
-        P1["1 · Intake & clean<br/>any format (CSV / Excel / GeoJSON)<br/>deduplicate · classify: new / updates / conflicts"]
-        GATE{"2 · Authorise (ODbL)<br/>open-data authority confirmed?"}
-        HOLD["Hold: resolve licence with source"]
-        P3["3 · Validate & conflate<br/>OSM community review (MapRoulette)<br/>satellite imagery · existing OSM data<br/>extrinsic comparison · field ground-truthing where available"]
-        CONF["Conflict resolution<br/>OSM Import Expert review"]
-        P4["4 · Publish to OpenStreetMap<br/>one attributed changeset per health zone"]
-    end
-
-    API["healthsites.io API<br/>live ~48h after submission"]
-    DASH["Downstream consumers<br/>e.g. BDBV2026 dashboard · SEIR model"]
-
-    DS --> P1 --> GATE
-    GATE -- "no" --> HOLD
-    GATE -- "yes" --> P3
-    P3 -- "conflicts" --> CONF --> P3
-    P3 --> P4 --> API --> DASH
-```
