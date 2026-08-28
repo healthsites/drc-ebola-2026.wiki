@@ -17,8 +17,9 @@
 
 - [1. The project in brief](#1-the-project-in-brief)
 - [2. OSM import methods](#2-osm-import-methods)
+  * [Import Review & community consultation](#import-review--community-consultation)
   * [Import approach options](#import-approach-options)
-  * [48-hour, five-phase workflow](#48-hour-five-phase-workflow)
+  * [Five-phase workflow](#five-phase-workflow)
   * [Validation methods](#validation-methods)
   * [Tagging & attribution schema](#tagging--attribution-schema)
   * [Conflict resolution](#conflict-resolution)
@@ -41,7 +42,8 @@
 **What is proposed.** A managed pipeline that takes facility data from outbreak stakeholders (WHO, INSP, Health Cluster partners), publishes it to OpenStreetMap under ODbL, and makes it immediately available via the healthsites.io API for the dashboard to consume on its next build.
 
 - **Initial focus:** Ituri Province and surrounding affected zones.
-- **Target turnaround:** 48 hours from submission to API availability once the pipeline is running, an internal target, not an OSM Import Guidelines requirement; run continuously for the duration of the response.
+- **Operational cadence:** once the pipeline is live, each submission is sequenced through validation and expert sign-off rather than measured against a fixed turnaround time. There is no target-hours SLA; batches move as fast as validation and community review allow, and the pipeline runs continuously for the duration of the response.
+- **Before go-live:** per the OSM Import Guidelines, the pipeline itself must clear a one-time Import Review and community consultation before any data is published — see [Import Review & community consultation](#import-review--community-consultation) below.
 - **Three data categories handled:** new facilities (import), updates to existing facilities (status, services, coordinates), and conflicts/duplicates (human review).
 - **Sources and timing:** number and timing of data sources is not fixed: they may arrive concurrently or in sequence.
 
@@ -55,24 +57,40 @@
 
 > Per the [OSM Import Guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines), an import is a **merge** with existing OSM data: planned, documented, and consulted with the local community, not a bulk overwrite. The methods below follow that process only.
 
+### Import Review & community consultation
+
+Before any DRC facility data is published under this pipeline, the import plan itself — not each individual batch — must clear OSM's own review process ([Import Guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines), Steps 4–5):
+
+1. **Community buy-in** — the pipeline's data sources, tagging schema, and conflation approach (this page) are shared with the OSM community in advance.
+2. **Import Review post** — a review post, tagged `import` and `import-proposal`, is submitted to the [OSM Community Forum](https://community.openstreetmap.org/c/communities/9/none), following the [Import Guidelines review template](https://wiki.openstreetmap.org/wiki/Import/Guidelines#Import_review), and referencing this wiki page.
+3. **14-day waiting period** — the import may not begin until 14 days have passed and all concerns raised have been addressed.
+
+> This is a **one-time gate on the pipeline as a whole**, not a per-batch requirement: once the review period clears and concerns are resolved, subsequent WHO/INSP/Health Cluster submissions proceed through the five-phase workflow below without repeating the 14-day wait.
+
+**Scope note:** expanding the pipeline's scope after consultation — new health zones, new data categories, new source organisations not covered by the original review post — can invalidate that consultation under the Guidelines. Where scope is likely to grow, the original review post should be framed broadly enough to cover the expected range, or a fresh review should be triggered. See [Priority rationale & decision gates](#4-priority-rationale--decision-gates).
+
+**Status:** *not yet submitted — update this line once the Import Review post is live, and again once the 14 days have cleared.*
+
 ### Import approach options
 
-| Option  | Approach                                                                                                                                                                       | Best for                                | Turnaround |
+| Option  | Approach                                                                                                                                                                       | Best for                                | Pace |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ---------- |
-| **A**   | **MapRoulette-assisted distributed validation.** Data split into MapRoulette task sets by health zone / facility type; the OSM community reviews, validates, and flags conflicts. | Multi-source validation | ~48–72h    |
-| **B**   | **Direct bulk import with QA.** Centralised validation by the Technical lead and OSM Import Expert; single changeset per health zone.                                          | Data that is already high quality       | ~24–36h    |
-| **C** ⭐ | **Hybrid (recommended default).** MapRoulette for facilities with conflicts or updates; direct import for high-confidence new facilities.                                      | Balancing speed and quality             | Mixed      |
+| **A**   | **MapRoulette-assisted distributed validation.** Data split into MapRoulette task sets by health zone / facility type; the OSM community reviews, validates, and flags conflicts. | Multi-source validation | Slower — paced by community review capacity |
+| **B**   | **Direct bulk import with QA.** Centralised validation by the Technical lead and OSM Import Expert; single changeset per health zone.                                          | Data that is already high quality       | Fastest — centralised, no community task queue |
+| **C** ⭐ | **Hybrid (recommended default).** MapRoulette for facilities with conflicts or updates; direct import for high-confidence new facilities.                                      | Balancing speed and quality             | Mixed — depends on the split between the two paths |
 
-### 48-hour, five-phase workflow
+### Five-phase workflow
 
-1. **Submission & consolidation** *(h0–4)*: receive from all sources (healthsites.io uploader template where possible), standardise to CSV, deduplicate (<100m), classify into new / updates / conflicts. *Owner: Data coordinator.*
-2. **Authorisation & preparation** *(h2–8)*: ODbL authorisation letter signed by the source organisation providing that batch; MapRoulette tasks configured; team briefed. *Owner: Data coordinator.*
+1. **Submission & consolidation**: receive from all sources (healthsites.io uploader template where possible), standardise to CSV, deduplicate (<100m), classify into new / updates / conflicts. *Owner: Data coordinator.*
+2. **Authorisation & preparation**: ODbL authorisation letter signed by the source organisation providing that batch; MapRoulette tasks configured; team briefed. *Owner: Data coordinator.*
 
 > 🚦 **Decision gate:** no publication without signed ODbL authority from the organisation sharing that data. Applies every time a new source joins.
 
-3. **Validate & conflate** *(h8–36/40)*: OSM community review via MapRoulette, conflation against existing OSM data to avoid duplicates, supported by satellite/aerial imagery (Bing, Sentinel-2, Mapillary); extrinsic comparison where available (e.g. GRID3, WHO GHFD). Conflicts resolved by the OSM Import Expert. *Owner: OSM Import Expert.*
-4. **OSM publishing** *(h36–46)*: one changeset per health zone (50–200 features), full attribution tags, final QA, submit to OSM API v0.6, verify in history. *Owner: Technical lead.*
-5. **API ingestion & dashboard integration** *(h44–48)*: healthsites.io ETL detects changes via Overpass, refreshes API cache, emits change feed; downstream consumers (e.g. the BDBV2026 dashboard) ingest on next build. *Owner: Data coordinator.*
+3. **Validate & conflate**: OSM community review via MapRoulette, conflation against existing OSM data to avoid duplicates, supported by satellite/aerial imagery (Bing, Sentinel-2, Mapillary); extrinsic comparison where available (e.g. GRID3, WHO GHFD). Conflicts resolved by the OSM Import Expert. *Owner: OSM Import Expert.*
+4. **OSM publishing**: one changeset per health zone (50–200 features), full attribution tags, final QA, submit to OSM API v0.6, verify in history. *Owner: Technical lead.*
+5. **API ingestion & dashboard integration**: healthsites.io ETL detects changes via Overpass, refreshes API cache, emits change feed; downstream consumers (e.g. the BDBV2026 dashboard) ingest on next build. *Owner: Data coordinator.*
+
+> Each phase is sequenced by validation and sign-off rather than a fixed number of hours — actual duration will vary by batch size, source count, and OSM community response time.
 
 ### Validation methods
 
@@ -156,18 +174,64 @@ MapRoulette task sets structured by health zone and facility type for OSM commun
 
 ### Epic 4: API delivery & dashboard integration
 
-New and updated facilities available via the healthsites.io API within 48 hours of publication, and via change feed, so downstream consumers (e.g. the BDBV2026 dashboard) reflect current capacity.
+New and updated facilities available via the healthsites.io API once published, and via change feed, so downstream consumers (e.g. the BDBV2026 dashboard) reflect current capacity.
 
 ---
 
 ## 4. Priority rationale & decision gates
 
+- **The Import Review & community consultation** (14-day OSM Guidelines wait) is a separate, one-time gate ahead of the pipeline's first cycle. It is a prerequisite for Epic 1, not part of it.
 - **Epic 1 is the gate.** Nothing publishes without signed ODbL authority from the organisation sharing that data, the single most important upstream dependency, and it recurs every time a new source joins, not only at kick-off.
 - **Epics 2–3** are the operational core of each cycle.
 - **Epic 4** is the proof point: live API consumption by downstream consumers is the evidence base for the Standard Tier partnership and co-investment case.
+- **Scope discipline:** widening the pipeline's scope after the Import Review consultation has cleared (new health zones, new data categories, new source organisations) may require a fresh consultation under the OSM Import Guidelines — factor this into any decision to expand scope mid-response.
 
 ---
 
 ## Appendix A: Pipeline process diagram
-<img alt="healthsites-OSM-data-import" src="https://github.com/user-attachments/assets/d25ec359-927d-4f3a-a069-af3998b9ab2f" />
 
+```mermaid
+flowchart TD
+    A["Data sources<br/>WHO · INSP · INRB/UMIE · Health Cluster<br/><i>responder & field-collected facilities</i>"]
+
+    G["🚦 OSM Import Review &amp; Community Consultation<br/>One-time gate, before go-live · 14-day Forum wait<br/>(OSM Import Guidelines, Steps 4–5)"]
+
+    subgraph PIPE["healthsites.io import pipeline"]
+        direction TB
+        B["1 · Intake &amp; clean<br/>any format (CSV / Excel / GeoJSON)<br/>deduplicate · classify: new / updates / conflicts"]
+        C{"2 · Authorise (ODbL)<br/>open-data authority confirmed?"}
+        D["Hold: resolve licence with source"]
+        E["3 · Validate &amp; conflate<br/>OSM community review (MapRoulette)<br/>satellite imagery · existing OSM data<br/>extrinsic comparison · field ground-truthing"]
+        F["Conflict resolution<br/>OSM Import Expert review"]
+        H["4 · Publish to OpenStreetMap<br/>one attributed changeset per health zone"]
+
+        B --> C
+        C -- no --> D
+        C -- yes --> E
+        E -- conflicts --> F
+        F --> E
+        E -- clear --> H
+    end
+
+    I["healthsites.io API<br/>live once validated &amp; published"]
+    J["Downstream consumers<br/>e.g. BDBV2026 dashboard · SEIR model"]
+
+    G -. clears once, before first cycle .-> PIPE
+    A --> B
+    H --> I
+    I --> J
+
+    style G fill:#fff3cd,stroke:#856404,stroke-width:2px
+    style PIPE fill:#fdfde0,stroke:#999999
+    style A fill:#e6e6fa,stroke:#7a7ac9
+    style B fill:#e6e6fa,stroke:#7a7ac9
+    style C fill:#e6e6fa,stroke:#7a7ac9
+    style D fill:#e6e6fa,stroke:#7a7ac9
+    style E fill:#e6e6fa,stroke:#7a7ac9
+    style F fill:#e6e6fa,stroke:#7a7ac9
+    style H fill:#e6e6fa,stroke:#7a7ac9
+    style I fill:#e6e6fa,stroke:#7a7ac9
+    style J fill:#e6e6fa,stroke:#7a7ac9
+```
+
+*Replaces the previous static PNG (`healthsites-OSM-data-import`, showing "API live ~48h after submission"). GitHub wikis render Mermaid natively — paste the fenced block above directly into the page and it will render as a diagram, no image upload needed. The new "Import Review & Community Consultation" box sits outside the operational pipeline and feeds into it with a dashed line, showing it's a one-time gate before the first cycle runs, not a step repeated on every batch.*
