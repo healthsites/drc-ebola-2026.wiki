@@ -234,4 +234,3 @@ flowchart TD
     style J fill:#e6e6fa,stroke:#7a7ac9
 ```
 
-*Replaces the previous static PNG (`healthsites-OSM-data-import`, showing "API live ~48h after submission"). GitHub wikis render Mermaid natively — paste the fenced block above directly into the page and it will render as a diagram, no image upload needed. The new "Import Review & Community Consultation" box sits outside the operational pipeline and feeds into it with a dashed line, showing it's a one-time gate before the first cycle runs, not a step repeated on every batch.*
